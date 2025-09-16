@@ -1,19 +1,9 @@
 name: run-tests
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-      - develop
-  pull_request:
-    branches:
-      - main
-      - develop
-
+on: push
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       fail-fast: true
@@ -39,7 +29,8 @@ jobs:
           - laravel: 12.*
             php: 8.1
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} 
+      - ${{ matrix.os }}
 
     steps:
       - name: Checkout code
@@ -49,7 +40,8 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, 
+            pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
           coverage: true
 
       - name: Setup problem matchers
